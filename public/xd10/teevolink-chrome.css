@@ -23,6 +23,24 @@ html.teevolink-chrome {
   --sc-thumb-hv: rgba(255, 255, 255, 0.22);
 }
 
+html.teevolink-chrome[data-theme="light"] {
+  --bg: #ffffff;
+  --bg2: #f5f5f5;
+  --bg3: #f0f0f0;
+  --bg-inp: #ffffff;
+  --tx: #0a0a0a;
+  --tx2: #555555;
+  --tx3: #999999;
+  --bd: #e0e0e0;
+  --bd2: #c8c8c8;
+  --acd: #5A9010;
+  --acl: #EEF7DF;
+  --sh: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shm: 0 4px 16px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --sc-thumb: rgba(0, 0, 0, 0.12);
+  --sc-thumb-hv: rgba(0, 0, 0, 0.22);
+}
+
 html.teevolink-chrome,
 html.teevolink-chrome * {
   scrollbar-width: thin;
@@ -433,6 +451,19 @@ html.teevolink-chrome aside#pages .tl-switch[aria-checked="true"] .tl-knob {
   background: #111111;
 }
 
+html.teevolink-chrome[data-theme="light"] aside#pages .tl-switch {
+  background: #d4d4d4;
+}
+
+html.teevolink-chrome[data-theme="light"] aside#pages .tl-switch[aria-checked="true"] {
+  background: var(--ac);
+}
+
+html.teevolink-chrome[data-theme="light"] aside#pages .tl-knob,
+html.teevolink-chrome[data-theme="light"] aside#pages .tl-switch[aria-checked="true"] .tl-knob {
+  background: #ffffff;
+}
+
 html.teevolink-chrome aside#pages .tl-switch:disabled {
   opacity: 0.45;
   cursor: not-allowed;
@@ -635,6 +666,18 @@ html.teevolink-chrome aside#pages label:has(#xy) input:checked,
 html.teevolink-chrome aside#pages label:has(#showHotspots) input:checked {
   background-color: var(--ac);
   background-image: radial-gradient(circle at 26px 50%, #111111 5.5px, transparent 6px);
+}
+
+html.teevolink-chrome[data-theme="light"] aside#pages label:has(#xy) input,
+html.teevolink-chrome[data-theme="light"] aside#pages label:has(#showHotspots) input {
+  background-color: #d4d4d4;
+  background-image: radial-gradient(circle at 10px 50%, #ffffff 5.5px, transparent 6px);
+}
+
+html.teevolink-chrome[data-theme="light"] aside#pages label:has(#xy) input:checked,
+html.teevolink-chrome[data-theme="light"] aside#pages label:has(#showHotspots) input:checked {
+  background-color: var(--ac);
+  background-image: radial-gradient(circle at 26px 50%, #ffffff 5.5px, transparent 6px);
 }
 
 html.teevolink-chrome aside#pages .row {

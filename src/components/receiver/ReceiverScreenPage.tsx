@@ -1,22 +1,25 @@
 import { useEffect, useRef } from 'react'
 import { useLang } from '../../contexts/LangContext'
+import { useTheme } from '../../contexts/ThemeContext'
 
 /** MD1T / screen receiver — vendor Final DEMO (device UI unchanged) in TeevoLink chrome. */
 export default function ReceiverScreenPage() {
   const { lang } = useLang()
+  const { theme } = useTheme()
   const iframeRef = useRef<HTMLIFrameElement>(null)
-  const src = `/xd10/interactive-demo.html?chrome=teevolink&embed=1&lang=${lang}&v=9`
+  const src = `/xd10/interactive-demo.html?chrome=teevolink&embed=1&lang=${lang}&v=11`
 
   useEffect(() => {
     const el = iframeRef.current
     if (!el?.contentWindow) return
     const post = () => {
       el.contentWindow?.postMessage({ type: 'teevolink-lang', lang }, '*')
+      el.contentWindow?.postMessage({ type: 'teevolink-theme', theme }, '*')
     }
     post()
     el.addEventListener('load', post)
     return () => el.removeEventListener('load', post)
-  }, [lang, src])
+  }, [lang, theme, src])
 
   return (
     <iframe

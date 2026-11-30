@@ -8,9 +8,24 @@
   document.documentElement.classList.add('teevolink-chrome');
   if (embed) document.documentElement.classList.add('embed');
 
+  function applyTheme(theme) {
+    if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    else document.documentElement.removeAttribute('data-theme');
+  }
+
+  try {
+    applyTheme(localStorage.getItem('teevolink-theme') === 'light' ? 'light' : 'dark');
+  } catch (err) {
+    applyTheme('dark');
+  }
+
+  window.addEventListener('message', (e) => {
+    if (e.data && e.data.type === 'teevolink-theme') applyTheme(e.data.theme);
+  });
+
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = '/xd10/teevolink-chrome.css?v=10';
+  link.href = '/xd10/teevolink-chrome.css?v=12';
   document.head.appendChild(link);
 
   function structureAside() {
