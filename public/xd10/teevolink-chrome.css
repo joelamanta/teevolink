@@ -98,10 +98,11 @@ html.teevolink-chrome header .tag {
 html.teevolink-chrome main {
   max-width: none;
   margin: 0;
-  padding: 14px 16px 20px;
-  gap: 16px;
-  grid-template-columns: minmax(340px, 500px) minmax(320px, 1fr);
-  align-items: start;
+  padding: 0;
+  gap: 0;
+  grid-template-columns: 380px minmax(0, 1fr);
+  align-items: stretch;
+  background: var(--bg3);
 }
 
 /* ── Preview column (not #device interior) ── */
@@ -134,53 +135,55 @@ html.teevolink-chrome section.preview #modeLabel {
 
 html.teevolink-chrome section.preview .hardware {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-wrap: nowrap;
+  gap: 6px;
   margin-top: 14px;
 }
 
 html.teevolink-chrome section.preview .hardware button {
   flex: 1;
   min-width: 0;
-  min-height: 36px;
-  padding: 8px 12px;
+  min-height: 48px;
+  padding: 8px 6px;
   border-radius: var(--r);
   border: 1px solid var(--bd);
-  background: var(--bg2);
-  color: var(--tx);
-  font-size: 12px;
+  background: transparent;
+  color: var(--tx2);
+  font-size: 11px;
   font-weight: 600;
+  line-height: 1.25;
+  white-space: normal;
   cursor: pointer;
-  transition: border-color 0.15s, background 0.15s;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
 }
 
 html.teevolink-chrome section.preview .hardware button:hover {
-  border-color: var(--bd2);
-  background: var(--bg);
+  border-color: var(--ac);
+  color: var(--tx);
 }
 
 html.teevolink-chrome section.preview .hardware #fn {
-  background: var(--ac);
+  background: var(--acl);
   border-color: var(--ac);
-  color: #0a0a0a;
-  font-weight: 700;
+  color: var(--acd);
+  font-weight: 600;
 }
 
 html.teevolink-chrome section.preview .hardware #fn:hover {
-  filter: brightness(1.06);
+  filter: none;
+  color: var(--tx);
 }
 
 html.teevolink-chrome section.preview #feedback {
   margin-top: 12px;
-  padding: 10px 12px;
-  min-height: 44px;
-  background: var(--bg2);
-  border: 1px solid var(--bd);
-  border-left: 3px solid var(--ac);
-  border-radius: var(--r);
-  color: var(--tx2);
-  font-size: 12px;
-  line-height: 1.45;
+  padding: 0;
+  min-height: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  color: var(--tx3);
+  font-size: 11px;
+  line-height: 1.5;
 }
 
 html.teevolink-chrome section.preview .hint {
@@ -235,7 +238,7 @@ html.teevolink-chrome aside#pages .tl-section {
   background: var(--bg);
   border: 1px solid var(--bd);
   border-radius: var(--rl);
-  box-shadow: var(--sh);
+  box-shadow: none;
   overflow: visible;
   min-width: 0;
 }
@@ -271,7 +274,7 @@ html.teevolink-chrome aside#pages .pages {
   width: 100%;
 }
 
-/* Main display: 3×2 aligns with P1–P5 toggle grid below */
+/* Main display stays 3 columns; page toggles below are a plain 2-column checklist */
 html.teevolink-chrome aside#pages #mainPages.pages {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -287,14 +290,14 @@ html.teevolink-chrome aside#pages .pages button {
   justify-content: center;
   text-align: center;
   width: 100%;
-  min-height: 46px;
-  padding: 10px 8px;
-  background: var(--bg2);
+  min-height: 40px;
+  padding: 8px 10px;
+  background: transparent;
   border: 1px solid var(--bd);
   border-radius: var(--r);
   color: var(--tx2);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 500;
   line-height: 1.25;
   white-space: normal;
   word-break: break-word;
@@ -312,18 +315,20 @@ html.teevolink-chrome aside#pages .pages button.active {
   background: var(--acl);
   color: var(--acd);
   border-color: var(--ac);
-  box-shadow: 0 0 0 1px var(--ac-shadow);
+  box-shadow: none;
+  font-weight: 600;
 }
 
 html.teevolink-chrome aside#pages fieldset#pageSwitches {
-  margin: 4px 0 0;
-  padding: 10px;
-  border: 1px solid var(--bd);
-  border-radius: var(--r);
-  background: var(--bg2);
+  margin: 2px 0 0;
+  padding: 8px 0 0;
+  border: none;
+  border-top: 1px solid var(--bd);
+  border-radius: 0;
+  background: transparent;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 20px;
   min-width: 0;
   width: 100%;
   box-sizing: border-box;
@@ -333,40 +338,33 @@ html.teevolink-chrome aside#pages fieldset#pageSwitches legend {
   grid-column: 1 / -1;
   display: block;
   width: 100%;
-  margin: 0 0 2px;
+  margin: 0 0 4px;
   padding: 0;
-  font-size: 10px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 500;
   color: var(--tx3);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 html.teevolink-chrome aside#pages fieldset#pageSwitches label {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 6px;
+  gap: 10px;
   margin: 0;
-  padding: 6px 8px;
+  padding: 6px 0;
   min-height: 32px;
-  border: 1px solid var(--bd);
-  border-radius: var(--r);
-  background: var(--bg3);
+  border: none;
+  border-radius: 0;
+  background: transparent;
   min-width: 0;
   white-space: normal;
-  font-size: 11px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tx);
   line-height: 1.2;
   box-sizing: border-box;
-}
-
-/* Row 2: P4 + P5 align under first two columns (same rhythm as 3×2 buttons) */
-html.teevolink-chrome aside#pages fieldset#pageSwitches label:nth-child(5) {
-  grid-column: 1;
-}
-
-html.teevolink-chrome aside#pages fieldset#pageSwitches label:nth-child(6) {
-  grid-column: 2;
 }
 
 html.teevolink-chrome aside#pages .tl-section-body > label,
@@ -410,27 +408,27 @@ html.teevolink-chrome aside#pages label input[type="checkbox"] {
 }
 
 html.teevolink-chrome aside#pages .row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
   margin: 0;
 }
 
 html.teevolink-chrome aside#pages .row button {
-  flex: 1 1 100px;
+  width: 100%;
   min-width: 0;
-  min-height: 38px;
+  min-height: 44px;
   white-space: normal;
   line-height: 1.25;
   padding: 8px 10px;
-  background: var(--bg2);
+  background: transparent;
   border: 1px solid var(--bd);
   border-radius: var(--r);
-  color: var(--tx);
-  font-size: 11px;
-  font-weight: 600;
+  color: var(--tx2);
+  font-size: 12px;
+  font-weight: 500;
   cursor: pointer;
-  transition: border-color 0.15s, background 0.15s;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
 }
 
 html.teevolink-chrome aside#pages .row button:hover {
@@ -653,17 +651,27 @@ html.teevolink-chrome.embed body {
 }
 
 html.teevolink-chrome.embed main {
-  padding: 12px 14px 20px;
+  padding: 0;
   min-height: 0;
   box-sizing: border-box;
   height: auto;
   align-items: start;
+  background: var(--bg3);
 }
 
 html.teevolink-chrome.embed section.preview {
   position: sticky;
   top: 0;
   min-width: 0;
+  background: var(--bg);
+  border-right: 1px solid var(--bd);
+  padding: 18px 14px 24px;
+  box-sizing: border-box;
+}
+
+html.teevolink-chrome.embed aside#pages {
+  padding: 12px 14px 24px;
+  box-sizing: border-box;
 }
 
 html.teevolink-chrome.embed section.preview #device {
@@ -682,11 +690,26 @@ html.teevolink-chrome.embed aside#pages .tl-scroll {
     grid-template-columns: 1fr;
   }
 
-  html.teevolink-chrome .preview {
+  html.teevolink-chrome .preview,
+  html.teevolink-chrome.embed section.preview {
     position: static;
+    border-right: none;
+    border-bottom: 1px solid var(--bd);
   }
 
   html.teevolink-chrome aside#pages .pages {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html.teevolink-chrome aside#pages .row {
+    grid-template-columns: 1fr;
+  }
+
+  html.teevolink-chrome section.preview .hardware {
+    flex-wrap: wrap;
+  }
+
+  html.teevolink-chrome section.preview .hardware button {
+    flex: 1 1 calc(50% - 6px);
   }
 }

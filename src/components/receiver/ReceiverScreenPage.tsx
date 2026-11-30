@@ -5,7 +5,7 @@ import { useLang } from '../../contexts/LangContext'
 export default function ReceiverScreenPage() {
   const { lang } = useLang()
   const iframeRef = useRef<HTMLIFrameElement>(null)
-  const src = `/xd10/interactive-demo.html?chrome=teevolink&embed=1&lang=${lang}&v=3`
+  const src = `/xd10/interactive-demo.html?chrome=teevolink&embed=1&lang=${lang}&v=4`
 
   useEffect(() => {
     const el = iframeRef.current
