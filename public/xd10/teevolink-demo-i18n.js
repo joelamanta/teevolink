@@ -365,6 +365,14 @@ window.TeevoDemoI18n = (() => {
     }
   }
 
+  function translateRouting(text) {
+    if (lang !== 'en' || !text) return text;
+    return text
+      .replace('鼠标控制接收器', 'Mouse controls the receiver')
+      .replace('鼠标控制电脑', 'Mouse controls the PC')
+      .replace(' · 当前回报率档位 ', ' · Poll rate ');
+  }
+
   function translateStatus(text) {
     if (lang !== 'en' || !text) return text;
     if (STATUS_EN[text]) return STATUS_EN[text];
@@ -415,6 +423,11 @@ window.TeevoDemoI18n = (() => {
       });
       const fb = $('#feedback');
       if (fb && fb.textContent === S.zh.feedbackStart) fb.textContent = t('feedbackStart');
+      const route = $('#routing');
+      if (route) {
+        const nextRoute = translateRouting(route.textContent);
+        if (nextRoute !== route.textContent) route.textContent = nextRoute;
+      }
     } finally {
       patching = false;
     }
@@ -428,6 +441,8 @@ window.TeevoDemoI18n = (() => {
     obs.observe(pageName, { childList: true, characterData: true, subtree: true });
     const mode = $('#modeLabel');
     if (mode) obs.observe(mode, { childList: true, characterData: true, subtree: true });
+    const route = $('#routing');
+    if (route) obs.observe(route, { childList: true, characterData: true, subtree: true });
   }
 
   function hookRender() {

@@ -636,7 +636,8 @@ html.teevolink-chrome aside#pages .tl-section-body > label:has(#showHotspots) {
 }
 
 html.teevolink-chrome aside#pages label:has(#xy) input,
-html.teevolink-chrome aside#pages label:has(#showHotspots) input {
+html.teevolink-chrome aside#pages label:has(#showHotspots) input,
+html.teevolink-chrome aside#pages label:has(#pcOffline) input {
   appearance: none;
   -webkit-appearance: none;
   width: 36px;
@@ -649,19 +650,22 @@ html.teevolink-chrome aside#pages label:has(#showHotspots) input {
 }
 
 html.teevolink-chrome aside#pages label:has(#xy) input:checked,
-html.teevolink-chrome aside#pages label:has(#showHotspots) input:checked {
+html.teevolink-chrome aside#pages label:has(#showHotspots) input:checked,
+html.teevolink-chrome aside#pages label:has(#pcOffline) input:checked {
   background-color: var(--ac);
   background-image: radial-gradient(circle at 26px 50%, #111111 5.5px, transparent 6px);
 }
 
 html.teevolink-chrome[data-theme="light"] aside#pages label:has(#xy) input,
-html.teevolink-chrome[data-theme="light"] aside#pages label:has(#showHotspots) input {
+html.teevolink-chrome[data-theme="light"] aside#pages label:has(#showHotspots) input,
+html.teevolink-chrome[data-theme="light"] aside#pages label:has(#pcOffline) input {
   background-color: #d4d4d4;
   background-image: radial-gradient(circle at 10px 50%, #ffffff 5.5px, transparent 6px);
 }
 
 html.teevolink-chrome[data-theme="light"] aside#pages label:has(#xy) input:checked,
-html.teevolink-chrome[data-theme="light"] aside#pages label:has(#showHotspots) input:checked {
+html.teevolink-chrome[data-theme="light"] aside#pages label:has(#showHotspots) input:checked,
+html.teevolink-chrome[data-theme="light"] aside#pages label:has(#pcOffline) input:checked {
   background-color: var(--ac);
   background-image: radial-gradient(circle at 26px 50%, #ffffff 5.5px, transparent 6px);
 }
@@ -765,6 +769,66 @@ html.teevolink-chrome aside#pages details button {
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
+}
+
+html.teevolink-chrome aside#pages details:has(#connection) > *:not(summary) {
+  padding: 0 12px;
+  margin: 0;
+}
+
+html.teevolink-chrome aside#pages details:has(#connection) > summary + * {
+  margin-top: 12px;
+}
+
+html.teevolink-chrome aside#pages details:has(#connection) > *:not(summary) + *:not(summary) {
+  margin-top: 10px;
+}
+
+html.teevolink-chrome aside#pages details:has(#connection) > :last-child {
+  margin-bottom: 12px;
+}
+
+html.teevolink-chrome aside#pages details:has(#connection) label {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding-top: 0;
+  padding-bottom: 0;
+  border: none;
+  font-size: 12px;
+  color: var(--tx2);
+}
+
+html.teevolink-chrome aside#pages details:has(#connection) select {
+  width: 100%;
+  min-height: 36px;
+}
+
+html.teevolink-chrome aside#pages details:has(#connection) #routing {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--tx3);
+}
+
+html.teevolink-chrome aside#pages details:has(#connection) #power {
+  margin-top: 10px;
+  min-height: 40px;
+}
+
+html.teevolink-chrome aside#pages details:has(#connection) label:has(#pcOffline) {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  font-size: 13px;
+  color: var(--tx);
+}
+
+html.teevolink-chrome aside#pages details:has(#connection) label:has(#pcOffline) input {
+  order: 2;
+  margin-left: auto;
 }
 
 html.teevolink-chrome aside#pages input[type="text"],

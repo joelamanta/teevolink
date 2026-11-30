@@ -25,7 +25,7 @@
 
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = '/xd10/teevolink-chrome.css?v=14';
+  link.href = '/xd10/teevolink-chrome.css?v=15';
   document.head.appendChild(link);
 
   function structureAside() {
