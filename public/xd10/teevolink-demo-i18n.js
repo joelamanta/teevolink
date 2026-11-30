@@ -465,6 +465,7 @@ window.TeevoDemoI18n = (() => {
     applyStatic();
     watchPreview();
     window.demo.render();
+    if (window.__teevolinkSignal) window.__teevolinkSignal('content');
   }
 
   function setLang(next) {

@@ -4,6 +4,7 @@ import { Battery, BatteryCharging, Zap, Crosshair, Wifi } from 'lucide-react'
 import { useDeviceStore } from '../store/deviceStore'
 import { useConnectionStore } from '../store/connectionStore'
 import { useLang } from '../contexts/LangContext'
+import { ReceiverScreenFrame } from './receiver/ReceiverScreenPage'
 
 export default function Dashboard() {
   const { dpiStages, activeDpi, reportRate, battery } = useDeviceStore()
@@ -24,23 +25,26 @@ export default function Dashboard() {
       </div>
   )
 
-  if (isReceiver) {
-    return (
-      <div style={{ height: '100%', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-        {statBar}
-        <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-          <Outlet />
-        </div>
-      </div>
-    )
-  }
-
   return (
-    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', overflow: 'hidden', background: 'var(--bg3)' }}>
       {statBar}
 
-      {/* ── Body ── */}
-      <div style={{ flex: 1, display: 'flex', overflow: 'hidden', minHeight: 0 }}>
+      <div style={{ flex: 1, minHeight: 0, position: 'relative', overflow: 'hidden', background: 'var(--bg3)' }}>
+      {/* ── Mouse UI. Kept mounted so switching back does not rebuild it. ── */}
+      <div
+        inert={isReceiver}
+        aria-hidden={isReceiver}
+        style={{
+          position: 'absolute',
+          inset: 0,
+          display: 'flex',
+          overflow: 'hidden',
+          background: 'var(--bg3)',
+          zIndex: 1,
+          visibility: isReceiver ? 'hidden' : 'visible',
+          pointerEvents: isReceiver ? 'none' : 'auto',
+        }}
+      >
 
         {/* ── Left panel ── */}
         <div style={{
@@ -138,6 +142,8 @@ export default function Dashboard() {
         <div style={{ flex: 1, overflow: 'auto', minWidth: 0 }}>
           <Outlet />
         </div>
+      </div>
+      <ReceiverScreenFrame active={isReceiver} />
       </div>
     </div>
   )

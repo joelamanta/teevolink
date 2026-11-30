@@ -23,10 +23,41 @@
     if (e.data && e.data.type === 'teevolink-theme') applyTheme(e.data.theme);
   });
 
+  // Hide the vendor page until our layout and language are in place.
+  // The shell stays the same color as Teevo Link, so the switch does not flash.
+  const bootStyle = document.createElement('style');
+  bootStyle.textContent = 'html.teevolink-chrome{background:#0d0d0d}html.teevolink-chrome[data-theme="light"]{background:#f0f0f0}html.teevolink-chrome body{opacity:0}html.teevolink-chrome.tl-ready body{opacity:1}';
+  document.head.appendChild(bootStyle);
+
+  let cssReady = false;
+  let contentReady = false;
+  function reveal() {
+    if (!cssReady || !contentReady) return;
+    const root = document.documentElement;
+    if (root.classList.contains('tl-ready')) return;
+    root.classList.add('tl-ready');
+    try { parent.postMessage({ type: 'teevolink-ready' }, '*'); } catch (err) {}
+  }
+  window.__teevolinkSignal = function (part) {
+    if (part === 'css') cssReady = true;
+    if (part === 'content') contentReady = true;
+    reveal();
+  };
+
   const link = document.createElement('link');
   link.rel = 'stylesheet';
   link.href = '/xd10/teevolink-chrome.css?v=15';
+  link.onload = () => window.__teevolinkSignal('css');
+  link.onerror = () => window.__teevolinkSignal('css');
   document.head.appendChild(link);
+  if (link.sheet) window.__teevolinkSignal('css');
+
+  // Safety only: the normal path reveals on the next turn, once language is applied.
+  setTimeout(() => {
+    cssReady = true;
+    contentReady = true;
+    reveal();
+  }, 800);
 
   function structureAside() {
     const aside = document.getElementById('pages');
