@@ -10,7 +10,7 @@
 
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = '/xd10/teevolink-chrome.css?v=6';
+  link.href = '/xd10/teevolink-chrome.css?v=8';
   document.head.appendChild(link);
 
   function structureAside() {
@@ -60,9 +60,173 @@
     aside.dataset.tlStructured = '1';
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', structureAside);
-  } else {
+  const PAGE_GROUPS = [
+    { group: '0', pages: ['clock'] },
+    { group: '1', pages: ['mouse'] },
+    { group: '2', pages: ['pc1', 'pc2'] },
+    { group: '3', pages: ['album'] },
+    { group: '4', pages: ['message'] },
+  ];
+
+  function sourceButton(page) {
+    return document.querySelector('#mainPages button[data-page="' + page + '"]');
+  }
+
+  function syncPages() {
+    const list = document.getElementById('tl-page-list');
+    const field = document.getElementById('pageSwitches');
+    if (!list || !field) return;
+    const note = document.getElementById('tl-page-note');
+    const legend = field.querySelector('legend');
+    if (note && legend) note.textContent = legend.textContent.trim();
+
+    PAGE_GROUPS.forEach((g) => {
+      const row = list.querySelector('.tl-page-row[data-group="' + g.group + '"]');
+      const box = field.querySelector('[data-group="' + g.group + '"]');
+      if (!row || !box) return;
+      const buttons = g.pages.map(sourceButton);
+      const on = !!box.checked;
+      const activePage = g.pages.find((p, i) => buttons[i] && buttons[i].classList.contains('active'));
+      row.classList.toggle('is-on', on);
+      row.classList.toggle('is-selected', on && !!activePage);
+
+      const name = row.querySelector('.tl-name');
+      if (g.pages.length === 1) {
+        name.textContent = (buttons[0] && buttons[0].textContent.trim()) || name.textContent;
+      } else {
+        const raw = (box.parentElement && box.parentElement.textContent || '').replace(/\s+/g, ' ').trim();
+        name.textContent = raw.replace(/^P\d\s*/, '') || name.textContent;
+      }
+
+      const hit = row.querySelector('.tl-page-hit');
+      hit.setAttribute('aria-pressed', on && activePage ? 'true' : 'false');
+      hit.disabled = !on;
+
+      const sw = row.querySelector('.tl-switch');
+      sw.setAttribute('aria-checked', on ? 'true' : 'false');
+      sw.setAttribute('aria-label', name.textContent);
+      sw.disabled = !!box.disabled;
+      sw.title = box.disabled && note ? note.textContent : '';
+
+      g.pages.forEach((p, i) => {
+        const seg = row.querySelector('[data-tl-page="' + p + '"]');
+        if (!seg) return;
+        const selected = !!(buttons[i] && buttons[i].classList.contains('active'));
+        seg.classList.toggle('is-selected', on && selected);
+        seg.setAttribute('aria-pressed', on && selected ? 'true' : 'false');
+        seg.setAttribute('aria-label', (buttons[i] && buttons[i].textContent.trim()) || seg.textContent);
+        seg.disabled = !on;
+      });
+    });
+  }
+
+  function pairDisplayPages() {
+    if (document.getElementById('tl-page-list')) return true;
+    const main = document.getElementById('mainPages');
+    const field = document.getElementById('pageSwitches');
+    if (!main || !field) return false;
+    if (main.querySelectorAll('button[data-page]').length < 6) return false;
+
+    main.classList.add('tl-src');
+    field.classList.add('tl-src');
+    main.setAttribute('aria-hidden', 'true');
+    field.setAttribute('aria-hidden', 'true');
+    main.querySelectorAll('button').forEach((b) => { b.tabIndex = -1; });
+    field.querySelectorAll('input, button').forEach((b) => { b.tabIndex = -1; });
+
+    const list = document.createElement('div');
+    list.id = 'tl-page-list';
+    list.className = 'tl-page-list';
+
+    const note = document.createElement('p');
+    note.id = 'tl-page-note';
+    note.className = 'tl-page-note';
+    list.appendChild(note);
+
+    PAGE_GROUPS.forEach((g, index) => {
+      const row = document.createElement('div');
+      row.className = 'tl-page-row';
+      row.dataset.group = g.group;
+
+      const hit = document.createElement('button');
+      hit.type = 'button';
+      hit.className = 'tl-page-hit';
+      const slot = document.createElement('span');
+      slot.className = 'tl-slot';
+      slot.textContent = 'P' + (index + 1);
+      const name = document.createElement('span');
+      name.className = 'tl-name';
+      hit.append(slot, name);
+      hit.addEventListener('click', () => {
+        if (!row.classList.contains('is-on')) return;
+        const current = g.pages.find((p) => sourceButton(p) && sourceButton(p).classList.contains('active'));
+        const page = current || g.pages[0];
+        const btn = sourceButton(page);
+        if (btn) btn.click();
+        syncPages();
+      });
+
+      const seg = document.createElement('div');
+      seg.className = 'tl-seg';
+      if (g.pages.length > 1) {
+        g.pages.forEach((p, pi) => {
+          const s = document.createElement('button');
+          s.type = 'button';
+          s.className = 'tl-seg-btn';
+          s.dataset.tlPage = p;
+          s.textContent = String(pi + 1);
+          s.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!row.classList.contains('is-on')) return;
+            const btn = sourceButton(p);
+            if (btn) btn.click();
+            syncPages();
+          });
+          seg.appendChild(s);
+        });
+      }
+
+      const sw = document.createElement('button');
+      sw.type = 'button';
+      sw.className = 'tl-switch';
+      sw.setAttribute('role', 'switch');
+      const knob = document.createElement('span');
+      knob.className = 'tl-knob';
+      sw.appendChild(knob);
+      sw.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (sw.disabled) return;
+        const box = field.querySelector('[data-group="' + g.group + '"]');
+        if (box) box.click();
+        syncPages();
+      });
+
+      row.append(hit, seg, sw);
+      list.appendChild(row);
+    });
+
+    main.parentElement.insertBefore(list, main);
+
+    const obs = new MutationObserver(() => syncPages());
+    obs.observe(main, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class'] });
+    obs.observe(field, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['checked', 'disabled'] });
+    syncPages();
+    return true;
+  }
+
+  function boot() {
     structureAside();
+    if (pairDisplayPages()) return;
+    let tries = 0;
+    const timer = setInterval(() => {
+      tries += 1;
+      if (pairDisplayPages() || tries > 40) clearInterval(timer);
+    }, 50);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
   }
 })();

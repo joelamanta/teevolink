@@ -235,10 +235,9 @@ window.TeevoDemoI18n = (() => {
     setText($('#fn'), 'fn');
     setText($('#prev'), 'prev');
     setText($('#next'), 'next');
-    const hint = document.querySelector('section.preview .hint');
-    if (hint) hint.textContent = t('hintPointer');
-    const toolsHint = document.querySelector('#timerTools .hint');
-    if (toolsHint) toolsHint.textContent = t('timerToolsHint');
+    document.querySelectorAll('section.preview .hint').forEach((hint) => {
+      hint.textContent = hint.closest('#timerTools') ? t('timerToolsHint') : t('hintPointer');
+    });
     setText($('#timerStop'), 'timerStop');
 
     const h2s = [...document.querySelectorAll('aside#pages h2, aside#pages .tl-section-title')];
@@ -382,22 +381,49 @@ window.TeevoDemoI18n = (() => {
     obs.observe(fb, { characterData: true, childList: true, subtree: true });
   }
 
+  let patching = false;
+
   function patchAfterRender() {
-    if (!window.demo?.state) return;
-    const st = window.demo.state;
-    $('#pageName').textContent = label(st.page);
-    $('#modeLabel').textContent = st.fn ? t('modeFn') : t('modeDisplay');
-    $('#quickFn').textContent = st.fn ? t('quickFnExit') : t('quickFnEnter');
-    $('#prev').title = st.fn ? t('prevTitleFn') : t('prevTitleOff');
-    $('#next').title = $('#prev').title;
-    const tp = $('#timerPause');
-    if (tp) tp.textContent = st.timer?.status === 'paused' ? t('timerResume') : t('timerPause');
-    document.querySelectorAll('#mainPages button[data-page], #fnPages button[data-page]').forEach((b) => {
-      const key = b.dataset.page;
-      if (key) b.textContent = label(key);
-    });
-    const fb = $('#feedback');
-    if (fb && fb.textContent === S.zh.feedbackStart) fb.textContent = t('feedbackStart');
+    if (patching || !window.demo?.state) return;
+    patching = true;
+    try {
+      const st = window.demo.state;
+      const pageName = $('#pageName');
+      const nextPage = label(st.page);
+      if (pageName && pageName.textContent !== nextPage) pageName.textContent = nextPage;
+      const mode = $('#modeLabel');
+      const nextMode = st.fn ? t('modeFn') : t('modeDisplay');
+      if (mode && mode.textContent !== nextMode) mode.textContent = nextMode;
+      const quick = $('#quickFn');
+      const nextQuick = st.fn ? t('quickFnExit') : t('quickFnEnter');
+      if (quick && quick.textContent !== nextQuick) quick.textContent = nextQuick;
+      $('#prev').title = st.fn ? t('prevTitleFn') : t('prevTitleOff');
+      $('#next').title = $('#prev').title;
+      const tp = $('#timerPause');
+      if (tp) {
+        const nextTimer = st.timer?.status === 'paused' ? t('timerResume') : t('timerPause');
+        if (tp.textContent !== nextTimer) tp.textContent = nextTimer;
+      }
+      document.querySelectorAll('#mainPages button[data-page], #fnPages button[data-page]').forEach((b) => {
+        const key = b.dataset.page;
+        const next = key ? label(key) : '';
+        if (next && b.textContent !== next) b.textContent = next;
+      });
+      const fb = $('#feedback');
+      if (fb && fb.textContent === S.zh.feedbackStart) fb.textContent = t('feedbackStart');
+    } finally {
+      patching = false;
+    }
+  }
+
+  function watchPreview() {
+    const pageName = $('#pageName');
+    if (!pageName || pageName.dataset.tlWatch) return;
+    pageName.dataset.tlWatch = '1';
+    const obs = new MutationObserver(() => patchAfterRender());
+    obs.observe(pageName, { childList: true, characterData: true, subtree: true });
+    const mode = $('#modeLabel');
+    if (mode) obs.observe(mode, { childList: true, characterData: true, subtree: true });
   }
 
   function hookRender() {
@@ -418,6 +444,7 @@ window.TeevoDemoI18n = (() => {
       return;
     }
     applyStatic();
+    watchPreview();
     window.demo.render();
   }
 

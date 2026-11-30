@@ -274,14 +274,216 @@ html.teevolink-chrome aside#pages .pages {
   width: 100%;
 }
 
-/* Main display stays 3 columns; page toggles below are a plain 2-column checklist */
-html.teevolink-chrome aside#pages #mainPages.pages {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+/* Original page chips and checkboxes stay in the DOM for behavior, off screen. */
+html.teevolink-chrome aside#pages #mainPages.tl-src,
+html.teevolink-chrome aside#pages #pageSwitches.tl-src {
+  display: none !important;
 }
 
-/* FN settings: 2 columns for longer labels */
+html.teevolink-chrome aside#pages .tl-page-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+html.teevolink-chrome aside#pages .tl-page-note {
+  margin: 0 2px 2px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--tx3);
+}
+
+html.teevolink-chrome aside#pages .tl-page-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 8px 4px 4px;
+  border: 1px solid var(--bd);
+  border-radius: var(--r);
+  background: transparent;
+  box-sizing: border-box;
+}
+
+html.teevolink-chrome aside#pages .tl-page-row.is-selected {
+  background: var(--acl);
+  border-color: var(--ac);
+}
+
+html.teevolink-chrome aside#pages .tl-page-row.is-on:not(.is-selected):hover {
+  border-color: var(--bd2);
+}
+
+html.teevolink-chrome aside#pages .tl-page-hit {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 4px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+html.teevolink-chrome aside#pages .tl-page-hit:disabled {
+  cursor: default;
+}
+
+html.teevolink-chrome aside#pages .tl-slot {
+  width: 28px;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--tx3);
+}
+
+html.teevolink-chrome aside#pages .tl-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tx);
+}
+
+html.teevolink-chrome aside#pages .tl-page-row.is-selected .tl-slot,
+html.teevolink-chrome aside#pages .tl-page-row.is-selected .tl-name {
+  color: var(--acd);
+  font-weight: 600;
+}
+
+html.teevolink-chrome aside#pages .tl-page-row:not(.is-on) .tl-name,
+html.teevolink-chrome aside#pages .tl-page-row:not(.is-on) .tl-slot {
+  color: var(--tx3);
+}
+
+html.teevolink-chrome aside#pages .tl-seg {
+  flex-shrink: 0;
+  display: flex;
+  gap: 4px;
+}
+
+html.teevolink-chrome aside#pages .tl-seg:empty {
+  display: none;
+}
+
+html.teevolink-chrome aside#pages .tl-seg-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: var(--r);
+  border: 1px solid var(--bd);
+  background: transparent;
+  color: var(--tx2);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+html.teevolink-chrome aside#pages .tl-seg-btn.is-selected {
+  border-color: var(--ac);
+  background: var(--acl);
+  color: var(--acd);
+}
+
+html.teevolink-chrome aside#pages .tl-seg-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+html.teevolink-chrome aside#pages .tl-switch {
+  width: 36px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  border: none;
+  border-radius: 99px;
+  background: #2a2a2a;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+html.teevolink-chrome aside#pages .tl-knob {
+  width: 16px;
+  height: 16px;
+  border-radius: 99px;
+  background: #ededed;
+  transform: translateX(0);
+}
+
+html.teevolink-chrome aside#pages .tl-switch[aria-checked="true"] {
+  background: var(--ac);
+}
+
+html.teevolink-chrome aside#pages .tl-switch[aria-checked="true"] .tl-knob {
+  transform: translateX(16px);
+  background: #111111;
+}
+
+html.teevolink-chrome aside#pages .tl-switch:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* FN destinations are a menu, not a second set of page chips. */
 html.teevolink-chrome aside#pages #fnPages.pages {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+html.teevolink-chrome aside#pages #fnPages.pages button {
+  justify-content: flex-start;
+  text-align: left;
+  min-height: 44px;
+  padding: 10px 28px 10px 12px;
+  border: none;
+  border-bottom: 1px solid var(--bd);
+  border-radius: 0;
+  background: transparent;
+  position: relative;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+html.teevolink-chrome aside#pages #fnPages.pages button::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid var(--tx3);
+  border-top: 1.5px solid var(--tx3);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+html.teevolink-chrome aside#pages #fnPages.pages button.active::after {
+  border-color: var(--acd);
+}
+
+html.teevolink-chrome aside#pages #fnPages.pages button.active {
+  background: var(--acl);
+  color: var(--acd);
+  font-weight: 600;
+}
+
+html.teevolink-chrome aside#pages #fnPages.pages button:hover {
+  background: var(--bg2);
+  border-bottom-color: var(--bd);
 }
 
 html.teevolink-chrome aside#pages .pages button {
@@ -405,6 +607,34 @@ html.teevolink-chrome aside#pages label input[type="checkbox"] {
   margin: 0;
   flex-shrink: 0;
   accent-color: var(--ac);
+}
+
+html.teevolink-chrome aside#pages .tl-section-body > label:has(#xy),
+html.teevolink-chrome aside#pages .tl-section-body > label:has(#showHotspots) {
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 8px 2px;
+  font-size: 13px;
+  color: var(--tx);
+}
+
+html.teevolink-chrome aside#pages label:has(#xy) input,
+html.teevolink-chrome aside#pages label:has(#showHotspots) input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 36px;
+  height: 20px;
+  border: none;
+  border-radius: 99px;
+  background-color: #2a2a2a;
+  background-image: radial-gradient(circle at 10px 50%, #ededed 5.5px, transparent 6px);
+  cursor: pointer;
+}
+
+html.teevolink-chrome aside#pages label:has(#xy) input:checked,
+html.teevolink-chrome aside#pages label:has(#showHotspots) input:checked {
+  background-color: var(--ac);
+  background-image: radial-gradient(circle at 26px 50%, #111111 5.5px, transparent 6px);
 }
 
 html.teevolink-chrome aside#pages .row {
@@ -699,6 +929,11 @@ html.teevolink-chrome.embed aside#pages .tl-scroll {
 
   html.teevolink-chrome aside#pages .pages {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html.teevolink-chrome aside#pages #fnPages.pages {
+    display: flex;
+    flex-direction: column;
   }
 
   html.teevolink-chrome aside#pages .row {
