@@ -7,7 +7,7 @@ export default function ReceiverScreenPage() {
   const { lang } = useLang()
   const { theme } = useTheme()
   const iframeRef = useRef<HTMLIFrameElement>(null)
-  const src = `/xd10/interactive-demo.html?chrome=teevolink&embed=1&lang=${lang}&v=11`
+  const src = `/xd10/interactive-demo.html?chrome=teevolink&embed=1&lang=${lang}&v=12`
 
   useEffect(() => {
     const el = iframeRef.current
