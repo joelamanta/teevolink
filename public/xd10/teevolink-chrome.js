@@ -10,7 +10,7 @@
 
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = '/xd10/teevolink-chrome.css?v=8';
+  link.href = '/xd10/teevolink-chrome.css?v=10';
   document.head.appendChild(link);
 
   function structureAside() {

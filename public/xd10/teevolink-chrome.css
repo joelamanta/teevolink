@@ -98,10 +98,10 @@ html.teevolink-chrome header .tag {
 html.teevolink-chrome main {
   max-width: none;
   margin: 0;
-  padding: 0;
-  gap: 0;
-  grid-template-columns: 380px minmax(0, 1fr);
-  align-items: stretch;
+  padding: 16px;
+  gap: 20px;
+  grid-template-columns: minmax(480px, 720px) minmax(420px, 1fr);
+  align-items: start;
   background: var(--bg3);
 }
 
@@ -121,8 +121,8 @@ html.teevolink-chrome section.preview .caption {
 
 html.teevolink-chrome section.preview #pageName {
   color: var(--tx);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
   text-transform: none;
   letter-spacing: 0;
 }
@@ -136,8 +136,8 @@ html.teevolink-chrome section.preview #modeLabel {
 html.teevolink-chrome section.preview .hardware {
   display: flex;
   flex-wrap: nowrap;
-  gap: 6px;
-  margin-top: 14px;
+  gap: 8px;
+  margin-top: 16px;
 }
 
 html.teevolink-chrome section.preview .hardware button {
@@ -175,21 +175,21 @@ html.teevolink-chrome section.preview .hardware #fn:hover {
 }
 
 html.teevolink-chrome section.preview #feedback {
-  margin-top: 12px;
+  margin-top: 14px;
   padding: 0;
   min-height: 0;
   background: transparent;
   border: none;
   border-radius: 0;
-  color: var(--tx3);
-  font-size: 11px;
+  color: var(--tx2);
+  font-size: 12px;
   line-height: 1.5;
 }
 
 html.teevolink-chrome section.preview .hint {
-  margin-top: 10px;
-  font-size: 11px;
-  color: var(--tx3);
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--tx2);
   line-height: 1.5;
 }
 
@@ -881,7 +881,8 @@ html.teevolink-chrome.embed body {
 }
 
 html.teevolink-chrome.embed main {
-  padding: 0;
+  padding: 16px;
+  gap: 20px;
   min-height: 0;
   box-sizing: border-box;
   height: auto;
@@ -891,22 +892,23 @@ html.teevolink-chrome.embed main {
 
 html.teevolink-chrome.embed section.preview {
   position: sticky;
-  top: 0;
+  top: 16px;
   min-width: 0;
   background: var(--bg);
-  border-right: 1px solid var(--bd);
-  padding: 18px 14px 24px;
+  border: 1px solid var(--bd);
+  border-radius: var(--rl);
+  padding: 20px 24px 24px;
   box-sizing: border-box;
 }
 
 html.teevolink-chrome.embed aside#pages {
-  padding: 12px 14px 24px;
+  padding: 0 4px 24px 0;
   box-sizing: border-box;
 }
 
 html.teevolink-chrome.embed section.preview #device {
   width: 100%;
-  max-width: 570px;
+  max-width: none;
   margin: 0 auto;
 }
 
@@ -916,15 +918,17 @@ html.teevolink-chrome.embed aside#pages .tl-scroll {
 }
 
 @media (max-width: 960px) {
-  html.teevolink-chrome main {
+  html.teevolink-chrome main,
+  html.teevolink-chrome.embed main {
     grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 12px;
   }
 
   html.teevolink-chrome .preview,
   html.teevolink-chrome.embed section.preview {
     position: static;
     border-right: none;
-    border-bottom: 1px solid var(--bd);
   }
 
   html.teevolink-chrome aside#pages .pages {
