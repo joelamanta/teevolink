@@ -840,6 +840,101 @@ html.teevolink-chrome aside#pages .mediaEditor .textPreview {
   margin-top: 6px;
 }
 
+html.teevolink-chrome aside#pages .mediaEditor label {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--tx2);
+}
+
+html.teevolink-chrome aside#pages .mediaEditor label:has(#textColor) {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  grid-column: 1 / -1;
+}
+
+html.teevolink-chrome aside#pages .mediaEditor input[type="color"] {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 28px;
+  padding: 2px;
+  border: 1px solid var(--bd2);
+  border-radius: var(--r);
+  background: var(--bg);
+  cursor: pointer;
+}
+
+html.teevolink-chrome aside#pages .mediaEditor input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+html.teevolink-chrome aside#pages .mediaEditor input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: 4px;
+}
+
+html.teevolink-chrome aside#pages .mediaEditor input[type="color"]::-moz-color-swatch {
+  border: none;
+  border-radius: 4px;
+}
+
+html.teevolink-chrome aside#pages #albumFile.tl-src {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+html.teevolink-chrome aside#pages .tl-drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 72px;
+  padding: 16px;
+  border: 1px dashed var(--bd2);
+  border-radius: var(--r);
+  background: transparent;
+  color: var(--tx2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+html.teevolink-chrome aside#pages .tl-drop:hover,
+html.teevolink-chrome aside#pages .tl-drop.is-over {
+  border-color: var(--ac);
+  background: var(--acl);
+  color: var(--tx);
+}
+
+html.teevolink-chrome aside#pages .tl-drop-ic {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+html.teevolink-chrome aside#pages #saveText,
+html.teevolink-chrome aside#pages #clearAlbum {
+  width: 100%;
+  min-height: 40px;
+  margin-top: 4px;
+}
+
 html.teevolink-chrome aside#pages .mediaEditor .previewCaption {
   font-size: 10px;
   font-weight: 600;

@@ -84,6 +84,7 @@ window.TeevoDemoI18n = (() => {
       albumImages: 'Album images',
       uploadSlot: 'Target slot',
       albumImport: 'Import album',
+      albumDrop: 'Click, drag & drop, or paste',
       clearAlbum: 'Clear slot image',
       reset: 'Reset demo',
       title: 'XD10 UI Final DEMO',
@@ -156,6 +157,7 @@ window.TeevoDemoI18n = (() => {
       albumImages: '相册图片',
       uploadSlot: '写入槽位',
       albumImport: '相册导入',
+      albumDrop: '点击、拖放，或粘贴',
       clearAlbum: '删除指定槽位图片',
       reset: '恢复演示',
       rxRepower: '接收器重新通电',
@@ -343,6 +345,8 @@ window.TeevoDemoI18n = (() => {
       setLabelText(editor.querySelector('label:has(#textColor)'), 'textColor');
       setLabelText(editor.querySelector('label:has(#uploadSlot)'), 'uploadSlot');
       setLabelText(editor.querySelector('label:has(#albumFile)'), 'albumImport');
+      const dropLabel = editor.querySelector('#tl-album-drop .tl-drop-label');
+      if (dropLabel) dropLabel.textContent = t('albumDrop');
       const cap = editor.querySelector('.previewCaption');
       if (cap) cap.textContent = t('textPreview');
       const mode = $('#textMode');

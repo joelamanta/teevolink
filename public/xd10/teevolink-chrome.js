@@ -25,7 +25,7 @@
 
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = '/xd10/teevolink-chrome.css?v=13';
+  link.href = '/xd10/teevolink-chrome.css?v=14';
   document.head.appendChild(link);
 
   function structureAside() {
@@ -229,8 +229,90 @@
     return true;
   }
 
+  function albumDropLabel() {
+    return document.documentElement.lang.indexOf('zh') === 0
+      ? '点击、拖放，或粘贴'
+      : 'Click, drag & drop, or paste';
+  }
+
+  function setupAlbumDrop() {
+    const input = document.getElementById('albumFile');
+    if (!input || document.getElementById('tl-album-drop')) return;
+    const label = input.closest('label');
+    if (!label) return;
+
+    input.classList.add('tl-src');
+    input.tabIndex = -1;
+
+    const zone = document.createElement('button');
+    zone.type = 'button';
+    zone.id = 'tl-album-drop';
+    zone.className = 'tl-drop';
+
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    icon.setAttribute('viewBox', '0 0 16 16');
+    icon.setAttribute('aria-hidden', 'true');
+    icon.classList.add('tl-drop-ic');
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', 'M8 11V3.5M8 3.5L5.5 6M8 3.5L10.5 6M3 13h10');
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', 'currentColor');
+    path.setAttribute('stroke-width', '1.5');
+    path.setAttribute('stroke-linecap', 'round');
+    path.setAttribute('stroke-linejoin', 'round');
+    icon.appendChild(path);
+
+    const text = document.createElement('span');
+    text.className = 'tl-drop-label';
+    text.textContent = albumDropLabel();
+    zone.append(icon, text);
+
+    function takeFile(file) {
+      if (!file || file.type.indexOf('image/') !== 0) return;
+      const transfer = new DataTransfer();
+      transfer.items.add(file);
+      input.files = transfer.files;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
+    zone.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      input.click();
+    });
+    zone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      zone.classList.add('is-over');
+    });
+    zone.addEventListener('dragleave', () => zone.classList.remove('is-over'));
+    zone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      zone.classList.remove('is-over');
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      takeFile(file);
+    });
+    document.addEventListener('paste', (e) => {
+      const target = e.target;
+      if (target && (target.tagName === 'TEXTAREA' || target.tagName === 'INPUT' || target.isContentEditable)) return;
+      const items = e.clipboardData && e.clipboardData.items;
+      if (!items) return;
+      for (let i = 0; i < items.length; i += 1) {
+        if (items[i].type.indexOf('image/') === 0) {
+          const file = items[i].getAsFile();
+          if (!file) continue;
+          e.preventDefault();
+          takeFile(file);
+          break;
+        }
+      }
+    });
+
+    label.appendChild(zone);
+  }
+
   function boot() {
     structureAside();
+    setupAlbumDrop();
     if (pairDisplayPages()) return;
     let tries = 0;
     const timer = setInterval(() => {
