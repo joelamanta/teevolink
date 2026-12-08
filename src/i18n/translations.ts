@@ -119,6 +119,13 @@ const en: Dict = {
   'dash.firmware': 'Firmware',
   'dash.receiver': 'Receiver',
   'dash.mode': 'Mode',
+
+  // Receiver screen gate
+  'receiver.lock.title': 'Receiver screen locked',
+  'receiver.lock.subtitle': 'Enter the access password to use the receiver screen demo this session.',
+  'receiver.lock.label': 'Password',
+  'receiver.lock.submit': 'Unlock',
+  'receiver.lock.error': 'Incorrect password. Try again.',
 }
 
 const zh: Dict = {
@@ -238,6 +245,13 @@ const zh: Dict = {
   'dash.firmware': '固件',
   'dash.receiver': '接收器',
   'dash.mode': '模式',
+
+  // Receiver screen gate
+  'receiver.lock.title': '接收器屏幕已锁定',
+  'receiver.lock.subtitle': '请输入访问密码，以在本会话中使用接收器屏幕演示。',
+  'receiver.lock.label': '密码',
+  'receiver.lock.submit': '解锁',
+  'receiver.lock.error': '密码错误，请重试。',
 }
 
 export const translations: Record<Lang, Dict> = { en, zh }

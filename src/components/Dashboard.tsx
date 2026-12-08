@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Battery, BatteryCharging, Zap, Crosshair, Wifi } from 'lucide-react'
@@ -5,6 +6,8 @@ import { useDeviceStore } from '../store/deviceStore'
 import { useConnectionStore } from '../store/connectionStore'
 import { useLang } from '../contexts/LangContext'
 import { ReceiverScreenFrame } from './receiver/ReceiverScreenPage'
+import ReceiverLockGate from './receiver/ReceiverLockGate'
+import { isReceiverUnlocked } from './receiver/receiverUnlock'
 
 export default function Dashboard() {
   const { dpiStages, activeDpi, reportRate, battery } = useDeviceStore()
@@ -12,6 +15,13 @@ export default function Dashboard() {
   const { t } = useLang()
   const location = useLocation()
   const isReceiver = location.pathname.includes('/receiver')
+  const [receiverUnlocked, setReceiverUnlocked] = useState(() => isReceiverUnlocked())
+
+  useEffect(() => {
+    if (isReceiver) setReceiverUnlocked(isReceiverUnlocked())
+  }, [isReceiver])
+
+  const receiverActive = isReceiver && receiverUnlocked
   const activeStage = dpiStages[activeDpi] ?? dpiStages[0]
   const c = activeStage.color
   const connected = status === 'connected'
@@ -143,7 +153,10 @@ export default function Dashboard() {
           <Outlet />
         </div>
       </div>
-      <ReceiverScreenFrame active={isReceiver} />
+      <ReceiverScreenFrame active={receiverActive} />
+      {isReceiver && !receiverUnlocked && (
+        <ReceiverLockGate onUnlocked={() => setReceiverUnlocked(true)} />
+      )}
       </div>
     </div>
   )
