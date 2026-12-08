@@ -10,13 +10,18 @@ import { useTheme } from '../contexts/ThemeContext'
 import { useConnectionStore } from '../store/connectionStore'
 import { hidBridge } from '../services/hidBridge'
 
-const NAV_ITEMS = [
+const NAV_ITEMS: {
+  to: string
+  icon: React.ReactNode
+  labelKey: string
+  beta?: boolean
+}[] = [
   { to: '/dashboard',          icon: <Crosshair size={16} />,     labelKey: 'nav.dpi' },
   { to: '/dashboard/lighting', icon: <Palette size={16} />,       labelKey: 'nav.lighting' },
   { to: '/dashboard/buttons',  icon: <MousePointer2 size={16} />, labelKey: 'nav.buttons' },
   { to: '/dashboard/macros',   icon: <Zap size={16} />,           labelKey: 'nav.macros' },
   { to: '/dashboard/advanced', icon: <Settings2 size={16} />,     labelKey: 'nav.advanced' },
-  { to: '/dashboard/receiver', icon: <Monitor size={16} />,       labelKey: 'nav.receiver' },
+  { to: '/dashboard/receiver', icon: <Monitor size={16} />,       labelKey: 'nav.receiver', beta: true },
 ]
 
 const SIDEBAR_W           = 216
@@ -125,6 +130,7 @@ export default function Shell() {
               icon={item.icon}
               label={t(item.labelKey)}
               collapsed={collapsed}
+              beta={item.beta}
             />
           ))}
         </nav>
@@ -171,8 +177,8 @@ export default function Shell() {
   )
 }
 
-function SidebarItem({ to, icon, label, collapsed }: {
-  to: string; icon: React.ReactNode; label: string; collapsed: boolean
+function SidebarItem({ to, icon, label, collapsed, beta }: {
+  to: string; icon: React.ReactNode; label: string; collapsed: boolean; beta?: boolean
 }) {
   return (
     <NavLink
@@ -203,7 +209,7 @@ function SidebarItem({ to, icon, label, collapsed }: {
           link.style.color = 'var(--tx2)'
         }
       }}
-      title={collapsed ? label : undefined}
+      title={collapsed ? (beta ? `${label} (BETA)` : label) : undefined}
     >
       <span style={{ flexShrink: 0, display: 'flex' }}>{icon}</span>
       <AnimatePresence mode="wait" initial={false}>
@@ -214,8 +220,28 @@ function SidebarItem({ to, icon, label, collapsed }: {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.12 }}
+            style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}
           >
-            {label}
+            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{label}</span>
+            {beta && (
+              <span
+                aria-hidden
+                style={{
+                  fontSize: 9,
+                  fontWeight: 700,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.08em',
+                  padding: '2px 5px',
+                  borderRadius: 4,
+                  background: 'var(--acl)',
+                  color: 'var(--acd)',
+                  flexShrink: 0,
+                  lineHeight: 1.25,
+                }}
+              >
+                BETA
+              </span>
+            )}
           </motion.span>
         )}
       </AnimatePresence>
